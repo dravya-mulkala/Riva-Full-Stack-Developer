@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Inbox - Priority Sorter</title>
+    <style>
+        /* TODO: Add your CSS styling here */
+        /* Requirements:
+           - High Priority (score > 70): Red background
+           - Low Priority (score < 30): Green background
+           - Make it visually appealing and user-friendly
+        */
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f7f9fc;
+            margin: 0;
+            padding: 2rem;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        button {
+            background-color: #0078d7;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto 1.5rem;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        button:hover {
+            background-color: #005a9e;
+        }
+
+        #status {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        th {
+            background: #0078d7;
+            color: white;
+        }
+
+        tr.high-priority {
+            background-color: #ff4d4d;
+            color: #fff;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        tr.high-priority:hover {
+            background-color: #e05555;
+        }
+
+        tr.low-priority {
+            background-color: #33cc33;
+            color: #fff;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        tr.low-priority:hover {
+            background-color: #57b857;
+        }
+
+        tr:hover:not(.high-priority):not(.low-priority) {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📧 Smart Inbox</h1>
+        <p class="subtitle">Priority Email Sorter</p>
+
+        <!-- TODO: Add a button to load and sort emails -->
+        <button id="loadBtn">Load & Sort Emails</button>
+
+        <!-- TODO: Add a container to display status messages (loading, success, error) -->
+        <div id="status"></div>
+
+        <!-- TODO: Add a container to display the sorted emails -->
+        <table id="emailTable">
+            <thead>
+                <tr>
+                    <th>Sender</th>
+                    <th>Subject</th>
+                    <th>Priority Score</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        // TODO: Define the API URL (e.g., 'http://localhost:5000/api/inbox/sort')
+        const API_URL = 'http://localhost:5000/api/inbox/sort';
+
+        // Mock email data for testing
+        const mockEmails = [
+            {
+                "sender": "boss@company.com",
+                "subject": "URGENT: Production DB Down",
+                "body": "Please fix this immediately.",
+                "receivedAt": "2023-10-27T10:00:00Z",
+                "isVIP": true
+            },
+            {
+                "sender": "marketing@store.com",
+                "subject": "Weekly Newsletter",
+                "body": "Click here to unsubscribe.",
+                "receivedAt": "2023-10-27T09:00:00Z",
+                "isVIP": false
+            },
+            {
+                "sender": "client@example.com",
+                "subject": "Question about invoice",
+                "body": "Can we meet later?",
+                "receivedAt": "2023-10-26T10:00:00Z",
+                "isVIP": false
+            }
+        ];
+
+        // TODO: Implement the function to load and sort emails
+        // This function should:
+        // 1. Send a POST request to the API_URL with the mockEmails data
+        // 2. Handle the response (sorted emails with PriorityScore)
+        // 3. Display the emails in the UI
+        // 4. Show appropriate status messages (loading, success, error)
+        // 5. Apply visual styling based on priority score (red for > 70, green for < 30)
+
+        const statusElement = document.getElementById("status");
+        const tableBody = document.querySelector("#emailTable tbody");
+        const loadButton = document.getElementById("loadBtn");
+
+        async function loadAndSortEmails() {
+            // TODO: Implement this function
+            try {
+                setStatus("Loading emails...", "");
+                loadButton.disabled = true;
+
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(mockEmails)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server returned ${response.status}`);
+                }
+
+                const sortedEmails = await response.json();
+                displayEmails(sortedEmails);
+                setStatus("Emails sorted successfully!", "success");
+            } catch (error) {
+                console.error(error);
+                setStatus(`Error: ${error.message}`, "error");
+            } finally {
+                loadButton.disabled = false;
+            }
+        }
+
+        // TODO: Implement a function to display emails in the UI
+        // Should show: Subject, Sender, and Priority Score
+        // Apply color coding based on score
+
+        function displayEmails(emails) {
+            // TODO: Implement this function
+            tableBody.innerHTML = "";
+
+            if (!emails || emails.length === 0) {
+                setStatus("No emails to display.", "error");
+                return;
+            }
+
+            emails.forEach(({ sender, subject, priorityScore }) => {
+                const row = document.createElement("tr");
+
+                // Apply color coding
+                if (priorityScore > 70) row.classList.add("high-priority");
+                else if (priorityScore < 30) row.classList.add("low-priority");
+
+                row.innerHTML = `
+          <td>${escapeHtml(sender)}</td>
+          <td>${escapeHtml(subject)}</td>
+          <td>${priorityScore}</td>
+        `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // TODO: Add any helper functions you need (e.g., HTML escaping, date formatting)
+
+        // Helper: Updates status text and style
+        function setStatus(message, type) {
+            statusElement.textContent = message;
+            statusElement.className = type;
+        }
+
+        // Helper: Escapes HTML for safety
+        function escapeHtml(text) {
+            return text.replace(/[&<>"']/g, (m) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[m]));
+        }
+
+        // Hook up the button click event
+        loadButton.addEventListener("click", loadAndSortEmails);
+    </script>
+</body>
+
+</html>

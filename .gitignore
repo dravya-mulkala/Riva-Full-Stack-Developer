@@ -1,0 +1,70 @@
+# ================================
+# .NET / Visual Studio
+# ================================
+bin/
+obj/
+out/
+
+# User-specific files
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache
+.vs/
+
+# Rider / JetBrains
+.idea/
+*.iml
+
+# ================================
+# Test & Coverage Artifacts
+# ================================
+TestResults/
+*.coverage
+*.coveragexml
+*.trx
+
+# ================================
+# Build outputs
+# ================================
+**/bin/
+**/obj/
+
+# ================================
+# OS files
+# ================================
+.DS_Store
+Thumbs.db
+
+# ================================
+# Logs
+# ================================
+*.log
+
+# ================================
+# Node / Frontend (if any)
+# ================================
+node_modules/
+dist/
+build/
+
+# ================================
+# Environment / Secrets
+# ================================
+.env
+.env.*
+secrets.json
+
+# ================================
+# Publish output
+# ================================
+publish/
+
+# ================================
+# NuGet
+# ================================
+*.nupkg
+packages/
